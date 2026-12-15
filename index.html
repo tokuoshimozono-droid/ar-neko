@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARねこ</title>
+<meta name="claude:search" content="実物大の3Dの猫をスマホのARで机や床に置いて見るお試しページ。画面上でも指やマウスで回して眺められる。茶トラの座った猫のローポリ風モデル。WebAR、model-viewer、AR Quick Look、Scene Viewerの試作。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4e6,#241608);--ink:light-dark(#2a1a0a,#fdebd6);--ac:#e8822f;--sub:light-dark(#7a5a3a,#d6b896)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+</head>
+<body>
+<style>
+header{max-width:900px;margin:auto;padding:24px 16px 4px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;color:var(--sub)}
+model-viewer{display:block;width:100%;max-width:900px;height:62vh;min-height:360px;margin:auto;background:radial-gradient(circle at 50% 70%,light-dark(#ffe2bf,#3a2410),transparent 70%);--poster-color:transparent}
+#arbtn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ac);color:#fff;border:0;border-radius:999px;padding:14px 26px;font:800 17px/1 inherit;font-family:inherit;min-height:48px;box-shadow:0 6px 18px #0003;cursor:pointer}
+#arbtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#noar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:light-dark(#fff,#3a2410);padding:10px 16px;border-radius:12px;font-size:14px;width:max-content;max-width:90%;text-align:center}
+section{max-width:900px;margin:auto;padding:8px 16px 32px}
+ol{padding-left:1.3em;margin:8px 0}
+small{color:var(--sub)}
+</style>
+<header>
+<h1>ARねこ</h1>
+<p>実物大（高さ約37cm）の猫を、机や床に座らせてみよう。</p>
+</header>
+
+<model-viewer id="mv" src="cat.glb" alt="座っている茶トラの猫の3Dモデル"
+  ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
+  camera-controls touch-action="pan-y" auto-rotate rotation-per-second="20deg"
+  shadow-intensity="1" shadow-softness="0.8" exposure="1.05" camera-orbit="25deg 75deg 1.1m">
+  <button slot="ar-button" id="arbtn">ARで見る</button>
+  <div slot="ar-failure" id="noar">この画面ではARを起動できませんでした</div>
+</model-viewer>
+
+<section>
+<ol>
+<li>スマホで開いて「ARで見る」を押す</li>
+<li>カメラを床や机にゆっくり向ける</li>
+<li>猫が現れたら、指で動かしたり回したり。近づいて覗き込んでもOK</li>
+</ol>
+<small>パソコンでは画面上で回して見るだけです。iPhone（Safari）とAndroid（Chrome）でAR表示できます。</small>
+</section>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</body>
+</html>
